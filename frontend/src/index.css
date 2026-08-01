@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-mono-bg text-mono-text antialiased selection:bg-white selection:text-black font-sans relative min-h-screen;
+    background-color: #000000;
+  }
+  
+  /* Ambient Glow (Non-mesh) - A single, soft, elegant light source from the top */
+  body::before {
+    content: "";
+    position: fixed;
+    top: -20vh;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100vw;
+    height: 100vw;
+    max-width: 1200px;
+    max-height: 1200px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.06) 0%, rgba(0, 0, 0, 0) 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1;
+  }
+}
+
+/* Minimalist scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: #333333;
+  border-radius: 0px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ffffff;
+}
+
+/* Premium Card Utility (No glass, just solid borders) */
+.mono-card {
+  background: #111111;
+  border: 1px solid #333333;
+}
+
+.mono-card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.mono-card-hover:hover {
+  border-color: #ffffff;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px -10px rgba(255,255,255,0.1);
+}
+
+/* Inverted hover state for primary buttons */
+.btn-invert {
+  @apply bg-white text-black border border-white transition-all duration-300;
+}
+.btn-invert:hover {
+  @apply bg-black text-white shadow-[0_0_15px_rgba(255,255,255,0.3)];
+}
+
+/* Marquee Animation */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 20s linear infinite;
+}
+
+/* Pause on hover */
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
